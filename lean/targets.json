@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155648-70B7-oeis-a146557-collinear-triple-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ with $3\\nmid n$, the number $a(n)$ of collinear triples defined below is divisible by $n^2$.",
+          "title": "Bala’s square divisibility conjecture for collinear triples in OEIS A146557",
+          "value": "The result gives a square factor in a configuration count on modular grids, including grids with composite modulus."
+        },
+        "zh": {
+          "statement": "对每个满足 $3\\nmid n$ 的正整数 $n$，下述共线三点组的个数 $a(n)$ 都能被 $n^2$ 整除。",
+          "title": "巴拉关于 OEIS A146557 共线三点组计数的平方整除猜想",
+          "value": "该结果给出模网格中这一构型计数的平方因子，适用于满足条件的合数模数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "COMMENTS, Peter Bala’s 24 July 2025 entry beginning “Conjecture: if 3 does not divide n”.",
+        "path": "README.md",
+        "prior_credit": "Max Alekseyev created the sequence entry in 2008. Peter Bala conjectured the divisibility on 24 July 2025. On 29 September 2026, Alekseyev resolved the conjecture in the same entry by giving the prime-factorization formula and observing that it implies the divisibility. The cited Trureturing declaration proves the full conjecture in Lean.",
+        "revision": "b30c94971c65338d7ca4a31ee8a803768bdafe74",
+        "sha256": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364"
+      },
+      "state": "preparing",
+      "target_digest": "90d9e2091037c1a4f899369e3c28686532438fd0bad0524c06ada6bd2cdf7bcc"
+    }
+  }
 }
