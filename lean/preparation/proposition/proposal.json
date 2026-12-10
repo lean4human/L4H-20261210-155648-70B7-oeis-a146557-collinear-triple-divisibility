@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ with $3\\nmid n$,",
+      "id": "modulus",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ¬ 3 ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbb Z/n\\mathbb Z$ be the ring of residue classes modulo $n$.",
+      "id": "residue-grid",
+      "lean_fragment": "abbrev A146557.Point (n : ℕ) := ZMod n × ZMod n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $a(n)$ runs over unordered sets of three distinct points in $(\\mathbb Z/n\\mathbb Z)^2$.",
+      "id": "unordered-three-points",
+      "lean_fragment": "def A146557.IsCollinearTriple {n : ℕ} (s : Finset (A146557.Point n)) : Prop :=\n  s.card = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first coordinates of the three points are pairwise distinct, and the second coordinates are also pairwise distinct.",
+      "id": "coordinate-injectivity",
+      "lean_fragment": "Set.InjOn Prod.fst (s : Set (A146557.Point n)) ∧\n    Set.InjOn Prod.snd (s : Set (A146557.Point n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p=(p_1,p_2)$, $q=(q_1,q_2)$ and $r=(r_1,r_2)$, collinearity means that\n$$\n(q_1-p_1)(r_2-p_2)=(r_1-p_1)(q_2-p_2)\n$$\nin $\\mathbb Z/n\\mathbb Z$.",
+      "id": "collinearity",
+      "lean_fragment": "∀ p ∈ s, ∀ q ∈ s, ∀ r ∈ s,\n      (q.1 - p.1) * (r.2 - p.2) = (r.1 - p.1) * (q.2 - p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number $a(n)$ of collinear triples defined below is divisible by $n^2$.",
+      "id": "count-and-square-divisibility",
+      "lean_fragment": "def A146557.Triple (n : ℕ) := {s : Finset (A146557.Point n) // A146557.IsCollinearTriple s}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ¬ 3 ∣ n → n ^ 2 ∣ Nat.card (A146557.Triple n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b30c94971c65338d7ca4a31ee8a803768bdafe74",
+  "reading": {
+    "en": {
+      "contribution": "The target represents configurations as three-element finite subsets, uses coordinate injectivity and the determinant criterion over the residue ring, and states the square divisibility of their cardinality.",
+      "credit": "Peter Bala posed the conjecture in OEIS A146557 on 24 July 2025. Max Alekseyev defined the sequence in 2008 and resolved the conjecture on 29 September 2026 through a prime-factorization formula in the same entry. Trureturing supplies the cited formal proof.",
+      "motivation": "The square divisibility describes the count of collinear three-point configurations in modular grids, including grids of composite modulus.",
+      "statement": "For every positive integer $n$ with $3\\nmid n$, the number $a(n)$ of collinear triples defined below is divisible by $n^2$.",
+      "title": "Bala’s square divisibility conjecture for collinear triples in OEIS A146557"
+    },
+    "zh": {
+      "contribution": "Lean 目标用三元素有限点集表示计数构型，在剩余类环中以坐标单射和零行列式限定构型，并断言模数的平方整除这些构型的基数。",
+      "credit": "彼得·巴拉于 2025 年 7 月 24 日在 OEIS A146557 提出猜想。马克斯·阿列克谢耶夫于 2008 年给出数列定义，并于 2026 年 9 月 29 日在同一条目中用素因数分解公式解决猜想。引用的形式化证明来自 Trureturing。",
+      "motivation": "平方整除性描述模网格中共线三点构型的计数规律，也涵盖满足条件的合数模数。",
+      "statement": "对每个满足 $3\\nmid n$ 的正整数 $n$，下述共线三点组的个数 $a(n)$ 都能被 $n^2$ 整除。",
+      "title": "巴拉关于 OEIS A146557 共线三点组计数的平方整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155648-70B7-oeis-a146557-collinear-triple-divisibility",
+  "review_scope": {
+    "boundary_cases": "The source starts at modulus one. The counts at one and two are zero because three distinct projected coordinates cannot occur. Three is excluded, and the source gives a count of six there.",
+    "correspondence": {
+      "conclusion": "The square of the modulus divides the natural cardinality of the configurations defined in the frozen Lean file.",
+      "correspondence": "A Finset has no point order. The two injectivity conditions enforce the horizontal and vertical exclusions. Subtracting the first row of the source matrix from the other rows gives the difference-product equality.",
+      "definitions": "The grid is a product of two copies of the residue ring. A configuration is an unordered three-element subset with both coordinate projections injective and its difference determinant zero.",
+      "hypotheses": "The modulus is positive, as in the sequence offset, and three does not divide it. Both natural-number conditions appear in the frozen Lean implication.",
+      "reviewer": "site-review-k0cGcLugO0NGNRjlDv2ZM_okEJIllbhcjeS7e_BcAiU",
+      "scope": "The target covers every positive modulus that three does not divide. The dated reply and formula answer the same implication. The A146558 cross-reference describes a separate counting sequence.",
+      "source_statement": "OEIS A146557 COMMENTS attributes the square-divisibility implication to Peter Bala on 24 July 2025. The heading, OFFSET and determinant comment specify the count."
+    },
+    "dependencies": "The target uses Mathlib for ZMod, Finset, Set.InjOn and Nat.card. The source interpretation uses the heading, OFFSET and determinant comment. The fixed Trureturing module supplies the formal proof citation.",
+    "domains": "Moduli and cardinalities are natural numbers. The two coordinates and all determinant operations belong to ZMod n. Positivity makes the residue grid finite.",
+    "nonvacuity": "Modulus four satisfies both hypotheses and the entry gives 32 configurations. The three diagonal points with coordinates zero, one and two give an admissible example there.",
+    "preparer": "site-publication-b30c94971c65338d7ca4a31ee8a803768bdafe74",
+    "reviewer": "site-review-k0cGcLugO0NGNRjlDv2ZM_okEJIllbhcjeS7e_BcAiU",
+    "source_sha256": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364",
+    "target_digest": "90d9e2091037c1a4f899369e3c28686532438fd0bad0524c06ada6bd2cdf7bcc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "COMMENTS, Peter Bala’s 24 July 2025 entry beginning “Conjecture: if 3 does not divide n”.",
+    "path": "README.md",
+    "prior_credit": "Max Alekseyev created the sequence entry in 2008. Peter Bala conjectured the divisibility on 24 July 2025. On 29 September 2026, Alekseyev resolved the conjecture in the same entry by giving the prime-factorization formula and observing that it implies the divisibility. The cited Trureturing declaration proves the full conjecture in Lean.",
+    "revision": "b30c94971c65338d7ca4a31ee8a803768bdafe74",
+    "sha256": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364"
+  },
+  "source_digest": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364",
+  "sources": {
+    "README.md": {
+      "sha256": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev A146557.Point (n : ℕ) := ZMod n × ZMod n\n\ndef A146557.IsCollinearTriple {n : ℕ} (s : Finset (A146557.Point n)) : Prop :=\n  s.card = 3 ∧\n    Set.InjOn Prod.fst (s : Set (A146557.Point n)) ∧\n    Set.InjOn Prod.snd (s : Set (A146557.Point n)) ∧\n    ∀ p ∈ s, ∀ q ∈ s, ∀ r ∈ s,\n      (q.1 - p.1) * (r.2 - p.2) = (r.1 - p.1) * (q.2 - p.2)\n\ndef A146557.Triple (n : ℕ) := {s : Finset (A146557.Point n) // A146557.IsCollinearTriple s}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ¬ 3 ∣ n → n ^ 2 ∣ Nat.card (A146557.Triple n)\n",
+    "state": "preparing",
+    "target_digest": "90d9e2091037c1a4f899369e3c28686532438fd0bad0524c06ada6bd2cdf7bcc"
+  },
+  "target_id": "proposition"
+}
