@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index begins at one. One and two satisfy the hypotheses, and each multiple of three falls outside the implication.",
+      "clause": "modulus",
+      "conclusion": "Every modulus satisfying these conditions is subject to the same square-divisibility requirement for its configuration count.",
+      "definitions": "The variable n is the positive index of the OEIS sequence and the modulus used in each copy of ZMod n.",
+      "dependencies": "The positive index comes from OFFSET line 184. The requirement that three does not divide the index comes from COMMENTS line 202.",
+      "hypotheses": "OFFSET begins at one, and Bala’s hypothesis says three does not divide n. These are exactly the two Lean antecedents.",
+      "nonvacuity": "The domain contains modulus four, where the entry records 32 admissible unordered triples.",
+      "quantifiers": "The target quantifies over all natural numbers n and applies the conclusion whenever the two stated antecedents hold.",
+      "scope_and_credit": "Bala’s 24 July 2025 comment supplies the restriction on n. The statement applies to composite and prime moduli in the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one gives a singleton grid. Composite moduli still use the residue ring with the same operations on both coordinates.",
+      "clause": "residue-grid",
+      "conclusion": "Every finite subset counted by the target consists of points in this square residue grid.",
+      "definitions": "The abbreviation Point n unfolds to the product of two copies of ZMod n, the ring of residues modulo n.",
+      "dependencies": "The definition uses Mathlib’s ZMod and the product type. OEIS line 131 identifies the grid as Zn x Zn.",
+      "hypotheses": "The positivity hypothesis places the grid in the finite residue-ring case, which includes composite moduli.",
+      "nonvacuity": "The modulus-four grid has sixteen points, and its diagonal points with coordinates zero, one and two give an admissible triple.",
+      "quantifiers": "For each positive modulus n, every point has two coordinates in the same residue ring.",
+      "scope_and_credit": "Alekseyev’s entry defines the residue grid. Bala’s conjecture refers to its configuration count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are zero eligible triples at moduli one and two because three distinct first coordinates are impossible there.",
+      "clause": "unordered-three-points",
+      "conclusion": "Each admissible set contributes one configuration to the cardinality in the divisibility conclusion.",
+      "definitions": "A Finset represents an unordered subset with unique elements. Its card equals three precisely for the required three distinct points.",
+      "dependencies": "The heading, initial values and archive lines 15–18 support the unordered reading. The matrix comment gives the determinant on a listing of the points.",
+      "hypotheses": "Membership in the counted subtype additionally requires injective projections and zero determinant.",
+      "nonvacuity": "The tabulated a(4) is 32. The diagonal points with coordinates zero, one and two in the modulus-four grid supply one example.",
+      "quantifiers": "The count ranges over every finite point subset satisfying the predicate. Each subset has exactly three members.",
+      "scope_and_credit": "The entry’s value a(3) equals six, consistent with the six unordered triples given by permutations between the first and second coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restriction rules out a three-point configuration at moduli with fewer than three residue classes.",
+      "clause": "coordinate-injectivity",
+      "conclusion": "The subtype counts a set only if distinct points have distinct first coordinates and distinct second coordinates.",
+      "definitions": "The two Set.InjOn expressions say that equality in either coordinate forces equality of the two points.",
+      "dependencies": "OEIS line 131 excludes shared horizontal or vertical lines. Line 200 requires distinct entries in each coordinate list.",
+      "hypotheses": "Both projections must be injective for a configuration to contribute, implementing both exclusions in the entry heading.",
+      "nonvacuity": "The diagonal triple with coordinates zero, one and two at modulus four has injective first and second projections.",
+      "quantifiers": "Each injectivity condition is quantified over every pair of members of the same finite subset.",
+      "scope_and_credit": "Alekseyev’s sequence definition imposes both coordinate exclusions. They define the counted object in Bala’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated selections satisfy the identity automatically. The products either both vanish or coincide.",
+      "clause": "collinearity",
+      "conclusion": "Vanishing of the difference means equality of the two products. Permuting points multiplies the determinant by a sign and preserves vanishing.",
+      "definitions": "Subtracting the first row from the second and third rows of the source matrix gives the determinant as the difference of the two products in Lean.",
+      "dependencies": "OEIS line 200 supplies the zero-determinant test. The product equality follows by row subtraction and expansion over the commutative residue ring.",
+      "hypotheses": "Subtraction and multiplication take place in ZMod n. The zero-determinant condition is meaningful over the residue ring of a composite modulus.",
+      "nonvacuity": "For the diagonal triple with entries zero, one and two at modulus four, each product equals two for the displayed point order.",
+      "quantifiers": "Lean quantifies over all choices of three members. Distinct choices permute the same three points, and repeated choices give zero determinant.",
+      "scope_and_credit": "The determinant test follows Alekseyev’s definition and the archive’s difference-determinant reading, including at composite moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At moduli one and two the zero count is divisible by the positive square. The excluded count a(3) equals six, with square divisor nine failing.",
+      "clause": "count-and-square-divisibility",
+      "conclusion": "Lean puts n ^ 2 on the left of divisibility and Nat.card on the right, as in Bala’s statement that n squared divides a(n).",
+      "definitions": "Triple n is the subtype cut out by IsCollinearTriple. Nat.card gives the natural number a(n) for the finite grid.",
+      "dependencies": "Positivity ensures a finite subtype. The fixed Trureturing theorem has the same antecedents and conclusion after unfolding definitions.",
+      "hypotheses": "The implication assumes positivity and nondivisibility by three. The counted subtype carries the three geometric restrictions.",
+      "nonvacuity": "At the included modulus four, the source count is 32 and the required natural-number divisor is 16.",
+      "quantifiers": "For each permitted modulus, the target takes the cardinality of the full subtype of finite sets satisfying the configuration predicate.",
+      "scope_and_credit": "Bala proposed the implication. Alekseyev resolved it with the second formula in the same entry. The cited Trureturing declaration proves the complete implication in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "302d7eadfd3db8bb96d48ed2d8f09ff5802e1bf08b9918f85832087a5d01c0ee",
+  "repository": "lean4human/L4H-20261210-155648-70B7-oeis-a146557-collinear-triple-divisibility",
+  "reviewer_operation": "site-review-k0cGcLugO0NGNRjlDv2ZM_okEJIllbhcjeS7e_BcAiU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry heading and OFFSET fix the count and its positive index range. The determinant comment specifies the two distinct-coordinate conditions and the zero determinant. Bala’s dated conjecture gives the nondivisibility hypothesis and square-divisibility conclusion. These six clauses connect every mathematical condition to verbatim text in the frozen manuscript and Target.lean. The later reply and formula answer the same implication. The neighboring A146558 entry is a cross-reference, and the fixed entry contains no additional independent question.",
+  "source_digest": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364",
+  "target_id": "proposition"
+}
