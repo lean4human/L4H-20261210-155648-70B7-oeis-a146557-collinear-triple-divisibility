@@ -24,6 +24,30 @@
           "value": "该结果给出模网格中这一构型计数的平方因子，适用于满足条件的合数模数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at modulus one. The counts at one and two are zero because three distinct projected coordinates cannot occur. Three is excluded, and the source gives a count of six there.",
+        "correspondence": {
+          "conclusion": "The square of the modulus divides the natural cardinality of the configurations defined in the frozen Lean file.",
+          "correspondence": "A Finset has no point order. The two injectivity conditions enforce the horizontal and vertical exclusions. Subtracting the first row of the source matrix from the other rows gives the difference-product equality.",
+          "definitions": "The grid is a product of two copies of the residue ring. A configuration is an unordered three-element subset with both coordinate projections injective and its difference determinant zero.",
+          "hypotheses": "The modulus is positive, as in the sequence offset, and three does not divide it. Both natural-number conditions appear in the frozen Lean implication.",
+          "reviewer": "site-review-k0cGcLugO0NGNRjlDv2ZM_okEJIllbhcjeS7e_BcAiU",
+          "scope": "The target covers every positive modulus that three does not divide. The dated reply and formula answer the same implication. The A146558 cross-reference describes a separate counting sequence.",
+          "source_statement": "OEIS A146557 COMMENTS attributes the square-divisibility implication to Peter Bala on 24 July 2025. The heading, OFFSET and determinant comment specify the count."
+        },
+        "dependencies": "The target uses Mathlib for ZMod, Finset, Set.InjOn and Nat.card. The source interpretation uses the heading, OFFSET and determinant comment. The fixed Trureturing module supplies the formal proof citation.",
+        "domains": "Moduli and cardinalities are natural numbers. The two coordinates and all determinant operations belong to ZMod n. Positivity makes the residue grid finite.",
+        "evidence": {
+          "audit_sha256": "21b5515b5c76c4c97a6ba1100709b40676731d1d0f1ba2a3a9b63750a5c08e1b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "302d7eadfd3db8bb96d48ed2d8f09ff5802e1bf08b9918f85832087a5d01c0ee"
+        },
+        "nonvacuity": "Modulus four satisfies both hypotheses and the entry gives 32 configurations. The three diagonal points with coordinates zero, one and two give an admissible example there.",
+        "preparer": "site-publication-b30c94971c65338d7ca4a31ee8a803768bdafe74",
+        "reviewer": "site-review-k0cGcLugO0NGNRjlDv2ZM_okEJIllbhcjeS7e_BcAiU",
+        "source_sha256": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364",
+        "target_digest": "90d9e2091037c1a4f899369e3c28686532438fd0bad0524c06ada6bd2cdf7bcc"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "b30c94971c65338d7ca4a31ee8a803768bdafe74",
         "sha256": "94f09c43e3dfd7a36bfa209aec16cf213bef411205d1d878ea952ae414e94364"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90d9e2091037c1a4f899369e3c28686532438fd0bad0524c06ada6bd2cdf7bcc"
     }
   }
